@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Delivery System</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --secondary: #FFA000;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --danger: #dc3545;
+            --success: #28a745;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .section {
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .card-header {
+            padding: 1rem;
+            background-color: var(--light);
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .card-footer {
+            padding: 1rem;
+            background-color: var(--light);
+            border-top: 1px solid #ddd;
+        }
+
+        .auth-container {
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .item-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .item-img {
+            height: 150px;
+            background-color: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--gray);
+        }
+
+        .item-info {
+            padding: 1rem;
+        }
+
+        .item-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-stock {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table th, .cart-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-pending {
+            background-color: #ffc107;
+            color: #343a40;
+        }
+
+        .badge-confirmed {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .badge-delivered {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .recommendations {
+            margin-top: 2rem;
+        }
+
+        .tab-container {
+            margin-top: 1rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            padding: 1rem 0;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .admin-controls {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .user-welcome {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="container">
+        <div class="logo">GroceryGo</div>
+        <div class="nav-links">
+            <a href="#" id="nav-home">Home</a>
+            <a href="#" id="nav-shop" class="auth-required hidden">Shop</a>
+            <a href="#" id="nav-cart" class="auth-required hidden">Cart</a>
+            <a href="#" id="nav-orders" class="auth-required hidden">My Orders</a>
+            <a href="#" id="nav-admin" class="admin-only hidden">Admin</a>
+            <a href="#" id="nav-login" class="no-auth">Login</a>
+            <a href="#" id="nav-register" class="no-auth">Register</a>
+        </div>
+        <div class="user-welcome auth-required hidden">
+            Welcome, <span id="username-display"></span>
+            <button id="btn-logout" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- Home Section -->
+    <section id="home-section" class="section active">
+        <div class="card">
+            <div class="card-header">Welcome to GroceryGo</div>
+            <div class="card-body">
+                <h2>Fresh groceries delivered to your doorstep</h2>
+                <p>Browse our large selection of fresh produce, dairy, bakery items, and more.</p>
+                <button id="get-started" class="btn btn-primary">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login-section" class="section">
+        <div class="auth-container">
+            <div class="card">
+                <div class="card-header">Login</div>
+                <div class="card-body">
+                    <div id="login-alert" class="alert alert-danger hidden"></div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <p class="mt-3">Don't have an account? <a href="#" id="goto-register">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Section -->
+    <section id="register-section" class="section">
+        <div class="auth-container">
+            <div class="card">
+                <div class="card-header">Register</div>
+                <div class="card-body">
+                    <div id="register-alert" class="alert alert-danger hidden"></div>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-address">Address</label>
+                            <textarea id="register-address" class="form-control" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">Phone</label>
+                            <input type="tel" id="register-phone" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                    <p class="mt-3">Already have an account? <a href="#" id="goto-login">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop-section" class="section">
+        <h2>Available Products</h2>
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="all">All</button>
+                <button class="tab-btn" data-tab="vegetables">Vegetables</button>
+                <button class="tab-btn" data-tab="fruits">Fruits</button>
+                <button class="tab-btn" data-tab="dairy">Dairy</button>
+                <button class="tab-btn" data-tab="bakery">Bakery</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab-all">
+                    <div class="grid" id="all-products"></div>
+                </div>
+                <div class="tab-pane" id="tab-vegetables">
+                    <div class="grid" id="vegetables-products"></div>
+                </div>
+                <div class="tab-pane" id="tab-fruits">
+                    <div class="grid" id="fruits-products"></div>
+                </div>
+                <div class="tab-pane" id="tab-dairy">
+                    <div class="grid" id="dairy-products"></div>
+                </div>
+                <div class="tab-pane" id="tab-bakery">
+                    <div class="grid" id="bakery-products"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart-section" class="section">
+        <h2>Your Cart</h2>
+        <div id="cart-empty" class="hidden">
+            <p>Your cart is empty. <a href="#" id="goto-shop">Start shopping</a></p>
+        </div>
+        <div id="cart-content">
+            <table class="cart-table">
+                <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="cart-items">
+                <!-- Cart items will be dynamically added here -->
+                </tbody>
+            </table>
+            <div class="cart-total">
+                Total: $<span id="cart-total-amount">0.00</span>
+            </div>
+            <div class="recommendations">
+                <h3>You might also like</h3>
+                <div class="grid" id="recommendation-products"></div>
+            </div>
+            <div class="card mt-4">
+                <div class="card-header">Checkout</div>
+                <div class="card-body">
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="delivery-date">Delivery Date</label>
+                            <input type="date" id="delivery-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-time">Delivery Time Slot</label>
+                            <select id="delivery-time" class="form-control" required>
+                                <option value="">Select a time slot</option>
+                                <option value="9-12">9:00 AM - 12:00 PM</option>
+                                <option value="12-3">12:00 PM - 3:00 PM</option>
+                                <option value="3-6">3:00 PM - 6:00 PM</option>
+                                <option value="6-9">6:00 PM - 9:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-method">Payment Method</label>
+                            <select id="payment-method" class="form-control" required>
+                                <option value="">Select payment method</option>
+                                <option value="cash">Cash on Delivery</option>
+                                <option value="card">Credit/Debit Card</option>
+                                <option value="upi">UPI</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Place Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders-section" class="section">
+        <h2>My Orders</h2>
+        <div id="orders-list">
+            <!-- Orders will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin-section" class="section">
+        <h2>Admin Dashboard</h2>
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="inventory">Inventory Management</button>
+                <button class="tab-btn" data-tab="orders">Orders Management</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab-inventory">
+                    <div class="admin-controls">
+                        <button id="add-item-btn" class="btn btn-primary">Add New Item</button>
+                    </div>
+                    <table class="cart-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="inventory-items">
+                        <!-- Inventory items will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tab-pane" id="tab-orders">
+                    <table class="cart-table">
+                        <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="admin-orders">
+                        <!-- Admin orders will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Item Modal -->
+        <div id="add-item-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Item</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-item-form">
+                        <div class="form-group">
+                            <label for="item-name">Name</label>
+                            <input type="text" id="item-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-category">Category</label>
+                            <select id="item-category" class="form-control" required>
+                                <option value="">Select category</option>
+                                <option value="vegetables">Vegetables</option>
+                                <option value="fruits">Fruits</option>
+                                <option value="dairy">Dairy</option>
+                                <option value="bakery">Bakery</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-price">Price</label>
+                            <input type="number" id="item-price" class="form-control" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-stock">Stock</label>
+                            <input type="number" id="item-stock" class="form-control" min="0" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Item</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Sample data
+    const users = [
+        { id: 1, name: 'Admin User', email: 'admin@example.com', password: 'admin123', isAdmin: true, address: '123 Admin St', phone: '1234567890' },
+        { id: 2, name: 'John Doe', email: 'john@example.com', password: 'password123', isAdmin: false, address: '456 User St', phone: '0987654321' }
+    ];
+
+    const groceryItems = [
+        { id: 1, name: 'Tomatoes', category: 'vegetables', price: 1.99, stock: 50 },
+        { id: 2, name: 'Potatoes', category: 'vegetables', price: 2.49, stock: 100 },
+        { id: 3, name: 'Carrots', category: 'vegetables', price: 1.50, stock: 70 },
+        { id: 4, name: 'Onions', category: 'vegetables', price: 1.29, stock: 120 },
+        { id: 5, name: 'Spinach', category: 'vegetables', price: 2.99, stock: 40 },
+        { id: 6, name: 'Apples', category: 'fruits', price: 3.99, stock: 80 },
+        { id: 7, name: 'Bananas', category: 'fruits', price: 1.79, stock: 150 },
+        { id: 8, name: 'Oranges', category: 'fruits', price: 4.49, stock: 60 },
+        { id: 9, name: 'Grapes', category: 'fruits', price: 5.99, stock: 30 },
+        { id: 10, name: 'Milk', category: 'dairy', price: 2.99, stock: 90 },
+        { id: 11, name: 'Cheese', category: 'dairy', price: 4.99, stock: 45 },
+        { id: 12, name: 'Yogurt', category: 'dairy', price: 3.49, stock: 70 },
+        { id: 13, name: 'Bread', category: 'bakery', price: 2.49, stock: 60 },
+        { id: 14, name: 'Bagels', category: 'bakery', price: 3.99, stock: 40 },
+        { id: 15, name: 'Croissants', category: 'bakery', price: 1.99, stock: 25 }
+    ];
+
+    const orders = [
+        {
+            id: 1,
+            userId: 2,
+            items: [
+                { id: 1, name: 'Tomatoes', price: 1.99, quantity: 2 },
+                { id: 6, name: 'Apples', price: 3.99, quantity: 1 }
+            ],
+            total: 7.97,
+            status: 'delivered',
+            date: '2023-05-10',
+            timeSlot: '9-12',
+            paymentMethod: 'cash'
+        },
+        {
+            id: 2,
+            userId: 2,
+            items: [
+                { id: 10, name: 'Milk', price: 2.99, quantity: 1 },
+                { id: 13, name: 'Bread', price: 2.49, quantity: 2 }
+            ],
+            total: 7.97,
+            status: 'confirmed',
+            date: '2023-05-15',
+            timeSlot: '3-6',
+            paymentMethod: 'card'
+        }
+    ];
+
+    // App State
+    let currentUser = null;
+    let cart = [];
+
+    // DOM Elements
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const authRequired = document.querySelectorAll('.auth-required');
+    const noAuth = document.querySelectorAll('.no-auth');
+    const adminOnly = document.querySelectorAll('.admin-only');
+    const usernameDisplay = document.getElementById('username-display');
+
+    // Navigation Functions
+    function showSection(sectionId) {
+        sections.forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(sectionId).classList.add('active');
+    }
+
+    function updateNavigation() {
+        if (currentUser) {
+            authRequired.forEach(item => item.classList.remove('hidden'));
+            noAuth.forEach(item => item.classList.add('hidden'));
+
+            usernameDisplay.textContent = currentUser.name;
+
+            if (currentUser.isAdmin) {
+                adminOnly.forEach(item => item.classList.remove('hidden'));
+            } else {
+                adminOnly.forEach(item => item.classList.add('hidden'));
+            }
+        } else {
+            authRequired.forEach(item => item.classList.add('hidden'));
+            noAuth.forEach(item => item.classList.remove('hidden'));
+            adminOnly.forEach(item => item.classList.add('hidden'));
+        }
+    }
+
+    // Event Listeners for Navigation
+    document.getElementById('nav-home').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('home-section');
+    });
+
+    document.getElementById('nav-login').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('login-section');
+    });
+
+    document.getElementById('nav-register').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('register-section');
+    });
+
+    document.getElementById('nav-shop').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('shop-section');
+        loadProducts();
+    });
+
+    document.getElementById('nav-cart').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('cart-section');
+        updateCart();
+        loadRecommendations();
+    });
+
+    document.getElementById('nav-orders').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('orders-section');
+        loadOrders();
+    });
+
+    document.getElementById('nav-admin').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('admin-section');
+        loadInventory();
+        loadAdminOrders();
+    });
+
+    document.getElementById('get-started').addEventListener('click', () => {
+        if (currentUser) {
+            showSection('shop-section');
+            loadProducts();
+        } else {
+            showSection('login-section');
+        }
+    });
+
+    document.getElementById('goto-register').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('register-section');
+    });
+
+    document.getElementById('goto-login').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('login-section');
+    });
+
+    document.getElementById('goto-shop').addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection('shop-section');
+        loadProducts();
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+        currentUser = null;
+        cart = [];
+        updateNavigation();
+        showSection('home-section');
+    });
+
+    // Tab System
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const tabContainer = button.closest('.tab-container');
+            const tabName = button.getAttribute('data-tab');
+
+            // Update buttons
+            tabContainer.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            button.classList.add('active');
+
+            // Update content
+            tabContainer.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            tabContainer.querySelector(`#tab-${tabName}`).classList.add('active');
+        });
+    });
+
+    // Authentication System
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+            currentUser = user;
+            updateNavigation();
+            showSection('shop-section');
+            loadProducts();
+            document.getElementById('login-form').reset();
+            document.getElementById('login-alert').classList.add('hidden');
+        } else {
+            document.getElementById('login-alert').textContent = 'Invalid email or password';
+            document.getElementById('login-alert').classList.remove('hidden');
+        }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('register-name').value;
+        const email = document.getElementById('register-email').value;
+        const password = document.getElementById('register-password').value;
+        const address = document.getElementById('register-address').value;
+        const phone = document.getElementById('register-phone').value;
+
+        // Check if email already exists
+        if (users.some(u => u.email === email)) {
+            document.getElementById('register-alert').textContent = 'Email already registered';
+            document.getElementById('register-alert').classList.remove('hidden');
+            return;
+        }
+
+        // Add new user
+        const newUser = {
+            id: users.length + 1,
+            name,
+            email,
+            password,
+            isAdmin: false,
+            address,
+            phone
+        };
+
+        users.push(newUser);
+        currentUser = newUser;
+        updateNavigation();
+        showSection('shop-section');
+        loadProducts();
+        document.getElementById('register-form').reset();
+        document.getElementById('register-alert').classList.add('hidden');
+    });
+
+    // Shop Functions
+    function loadProducts() {
+        // Clear product containers
+        document.getElementById('all-products').innerHTML = '';
+        document.getElementById('vegetables-products').innerHTML = '';
+        document.getElementById('fruits-products').innerHTML = '';
+        document.getElementById('dairy-products').innerHTML = '';
+        document.getElementById('bakery-products').innerHTML = '';
+
+        // Load products
+        groceryItems.forEach(item => {
+            const productCard = createProductCard(item);
+
+            // Add to all products
+            document.getElementById('all-products').appendChild(productCard);
+
+            // Add to category-specific container
+            document.getElementById(`${item.category}-products`).appendChild(productCard.cloneNode(true));
+        });
+    }
+
+    function createProductCard(item) {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+            <div class="item-img">${item.name.charAt(0)}</div>
+            <div class="item-info">
+                <div class="item-title">${item.name}</div>
+                <div class="item-price">${item.price.toFixed(2)}</div>
+                <div class="item-stock">In stock: ${item.stock} items</div>
+                <button class="btn btn-primary add-to-cart" data-id="${item.id}">Add to Cart</button>
+            </div>
+        `;
+
+        // Add event listener to "Add to Cart" button
+        const addButton = card.querySelector('.add-to-cart');
+        addButton.addEventListener('click', () => addToCart(item));
+
+        return card;
+    }
+
+    // Cart Functions
+    function addToCart(item) {
+        // Check if item already in cart
+        const existingItem = cart.find(cartItem => cartItem.id === item.id);
+
+        if (existingItem) {
+            // Increase quantity
+            existingItem.quantity += 1;
+        } else {
+            // Add new item to cart
+            cart.push({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: 1
+            });
+        }
+
+        // Update cart display if visible
+        if (document.getElementById('cart-section').classList.contains('active')) {
+            updateCart();
+            loadRecommendations();
+        }
+
+        // Show confirmation
+        alert(`${item.name} added to cart!`);
+    }
+
+    function updateCart() {
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartEmptyMessage = document.getElementById('cart-empty');
+        const cartContent = document.getElementById('cart-content');
+
+        // Clear current items
+        cartItemsContainer.innerHTML = '';
+
+        if (cart.length === 0) {
+            cartEmptyMessage.classList.remove('hidden');
+            cartContent.classList.add('hidden');
+            return;
+        }
+
+        cartEmptyMessage.classList.add('hidden');
+        cartContent.classList.remove('hidden');
+
+        // Add cart items to table
+        let total = 0;
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.name}</td>
+                <td>${item.price.toFixed(2)}</td>
+                <td>
+                    <button class="btn btn-secondary decrease-quantity" data-id="${item.id}">-</button>
+                    <span class="quantity">${item.quantity}</span>
+                    <button class="btn btn-secondary increase-quantity" data-id="${item.id}">+</button>
+                </td>
+                <td>${itemTotal.toFixed(2)}</td>
+                <td>
+                    <button class="btn btn-danger remove-item" data-id="${item.id}">Remove</button>
+                </td>
+            `;
+
+            cartItemsContainer.appendChild(row);
+
+            // Add event listeners
+            row.querySelector('.decrease-quantity').addEventListener('click', () => {
+                updateQuantity(item.id, -1);
+            });
+
+            row.querySelector('.increase-quantity').addEventListener('click', () => {
+                updateQuantity(item.id, 1);
+            });
+
+            row.querySelector('.remove-item').addEventListener('click', () => {
+                removeFromCart(item.id);
+            });
+        });
+
+        // Update total
+        document.getElementById('cart-total-amount').textContent = total.toFixed(2);
+    }
+
+    function updateQuantity(itemId, change) {
+        const item = cart.find(item => item.id === itemId);
+
+        if (item) {
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+                removeFromCart(itemId);
+            } else {
+                updateCart();
+            }
+        }
+    }
+
+    function removeFromCart(itemId) {
+        cart = cart.filter(item => item.id !== itemId);
+        updateCart();
+    }
+
+    // Smart recommendations
+    function loadRecommendations() {
+        const recommendationsContainer = document.getElementById('recommendation-products');
+        recommendationsContainer.innerHTML = '';
+
+        if (cart.length === 0) {
+            recommendationsContainer.innerHTML = '<p>Add items to your cart to see recommendations.</p>';
+            return;
+        }
+
+        // Get categories in cart
+        const cartCategories = new Set();
+        cart.forEach(item => {
+            const fullItem = groceryItems.find(product => product.id === item.id);
+            if (fullItem) {
+                cartCategories.add(fullItem.category);
+            }
+        });
+
+        // Get cart item IDs
+        const cartItemIds = cart.map(item => item.id);
+
+        // Find related items not in cart
+        const recommendations = groceryItems
+            .filter(item => !cartItemIds.includes(item.id))
+            .filter(item => cartCategories.has(item.category))
+            .slice(0, 3);
+
+        if (recommendations.length === 0) {
+            recommendationsContainer.innerHTML = '<p>No recommendations available at this time.</p>';
+            return;
+        }
+
+        // Display recommendations
+        recommendations.forEach(item => {
+            const productCard = createProductCard(item);
+            recommendationsContainer.appendChild(productCard);
+        });
+    }
+
+    // Checkout process
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (cart.length === 0) {
+            alert('Your cart is empty.');
+            return;
+        }
+
+        const deliveryDate = document.getElementById('delivery-date').value;
+        const deliveryTime = document.getElementById('delivery-time').value;
+        const paymentMethod = document.getElementById('payment-method').value;
+
+        // Create new order
+        const newOrder = {
+            id: orders.length + 1,
+            userId: currentUser.id,
+            items: [...cart],
+            total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+            status: 'pending',
+            date: deliveryDate,
+            timeSlot: deliveryTime,
+            paymentMethod: paymentMethod
+        };
+
+        orders.push(newOrder);
+
+        // Clear cart
+        cart = [];
+        updateCart();
+
+        // Show confirmation and go to orders
+        alert('Order placed successfully!');
+        showSection('orders-section');
+        loadOrders();
+    });
+
+    // Orders functions
+    function loadOrders() {
+        const ordersContainer = document.getElementById('orders-list');
+        ordersContainer.innerHTML = '';
+
+        if (!currentUser) return;
+
+        // Filter orders for current user
+        const userOrders = orders.filter(order => order.userId === currentUser.id);
+
+        if (userOrders.length === 0) {
+            ordersContainer.innerHTML = '<p>You have no orders yet.</p>';
+            return;
+        }
+
+        // Display orders
+        userOrders.forEach(order => {
+            const orderElement = document.createElement('div');
+            orderElement.className = 'card mb-4';
+
+            let statusClass = '';
+            switch (order.status) {
+                case 'pending': statusClass = 'badge-pending'; break;
+                case 'confirmed': statusClass = 'badge-confirmed'; break;
+                case 'delivered': statusClass = 'badge-delivered'; break;
+            }
+
+            orderElement.innerHTML = `
+                <div class="card-header">
+                    Order #${order.id} - <span class="badge ${statusClass}">${order.status}</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Date:</strong> ${order.date} (${getTimeSlotLabel(order.timeSlot)})</p>
+                    <p><strong>Payment:</strong> ${getPaymentMethodLabel(order.paymentMethod)}</p>
+                    <h4>Items:</h4>
+                    <ul class="order-items">
+                        ${order.items.map(item => `
+                            <li>${item.name} x ${item.quantity} - ${(item.price * item.quantity).toFixed(2)}</li>
+                        `).join('')}
+                    </ul>
+                    <div class="order-total">
+                        <strong>Total:</strong> ${order.total.toFixed(2)}
+                    </div>
+                </div>
+            `;
+
+            ordersContainer.appendChild(orderElement);
+        });
+    }
+
+    function getTimeSlotLabel(timeSlot) {
+        const timeSlots = {
+            '9-12': '9:00 AM - 12:00 PM',
+            '12-3': '12:00 PM - 3:00 PM',
+            '3-6': '3:00 PM - 6:00 PM',
+            '6-9': '6:00 PM - 9:00 PM'
+        };
+        return timeSlots[timeSlot] || timeSlot;
+    }
+
+    function getPaymentMethodLabel(method) {
+        const methods = {
+            'cash': 'Cash on Delivery',
+            'card': 'Credit/Debit Card',
+            'upi': 'UPI'
+        };
+        return methods[method] || method;
+    }
+
+    // Admin functions
+    function loadInventory() {
+        if (!currentUser || !currentUser.isAdmin) return;
+
+        const inventoryContainer = document.getElementById('inventory-items');
+        inventoryContainer.innerHTML = '';
+
+        groceryItems.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.id}</td>
+                <td>${item.name}</td>
+                <td>${item.category}</td>
+                <td>${item.price.toFixed(2)}</td>
+                <td>${item.stock}</td>
+                <td>
+                    <button class="btn btn-secondary edit-item" data-id="${item.id}">Edit</button>
+                    <button class="btn btn-danger delete-item" data-id="${item.id}">Delete</button>
+                </td>
+            `;
+
+            inventoryContainer.appendChild(row);
+
+            // Add event listeners
+            row.querySelector('.edit-item').addEventListener('click', () => {
+                editItem(item.id);
+            });
+
+            row.querySelector('.delete-item').addEventListener('click', () => {
+                deleteItem(item.id);
+            });
+        });
+    }
+
+    function loadAdminOrders() {
+        if (!currentUser || !currentUser.isAdmin) return;
+
+        const ordersContainer = document.getElementById('admin-orders');
+        ordersContainer.innerHTML = '';
+
+        orders.forEach(order => {
+            const user = users.find(u => u.id === order.userId);
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
+                <td>${order.id}</td>
+                <td>${user ? user.name : 'Unknown'}</td>
+                <td>${order.date}</td>
+                <td>${order.total.toFixed(2)}</td>
+                <td>${order.status}</td>
+                <td>
+                    <select class="order-status" data-id="${order.id}">
+                        <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
+                        <option value="confirmed" ${order.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                        <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                    </select>
+                    <button class="btn btn-secondary view-order" data-id="${order.id}">View</button>
+                </td>
+            `;
+
+            ordersContainer.appendChild(row);
+
+            // Add event listener to status dropdown
+            row.querySelector('.order-status').addEventListener('change', (e) => {
+                updateOrderStatus(order.id, e.target.value);
+            });
+
+            // Add event listener to view button
+            row.querySelector('.view-order').addEventListener('click', () => {
+                viewOrder(order.id);
+            });
+        });
+    }
+
+    function updateOrderStatus(orderId, status) {
+        const order = orders.find(o => o.id === orderId);
+        if (order) {
+            order.status = status;
+            loadAdminOrders();
+            alert(`Order #${orderId} status updated to ${status}`);
+        }
+    }
+
+    function viewOrder(orderId) {
+        const order = orders.find(o => o.id === orderId);
+        if (!order) return;
+
+        const user = users.find(u => u.id === order.userId);
+
+        let message = `Order #${order.id}\n`;
+        message += `Customer: ${user ? user.name : 'Unknown'}\n`;
+        message += `Date: ${order.date} (${getTimeSlotLabel(order.timeSlot)})\n`;
+        message += `Status: ${order.status}\n`;
+        message += `Payment: ${getPaymentMethodLabel(order.paymentMethod)}\n\n`;
+        message += `Items:\n`;
+
+        order.items.forEach(item => {
+            message += `- ${item.name} x ${item.quantity}: ${(item.price * item.quantity).toFixed(2)}\n`;
+        });
+
+        message += `\nTotal: ${order.total.toFixed(2)}`;
+
+        alert(message);
+    }
+
+    // Add new item
+    document.getElementById('add-item-btn').addEventListener('click', () => {
+        // Show modal
+        document.getElementById('add-item-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('add-item-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('item-name').value;
+        const category = document.getElementById('item-category').value;
+        const price = parseFloat(document.getElementById('item-price').value);
+        const stock = parseInt(document.getElementById('item-stock').value);
+
+        // Add new item
+        const newItem = {
+            id: groceryItems.length + 1,
+            name,
+            category,
+            price,
+            stock
+        };
+
+        groceryItems.push(newItem);
+
+        // Hide modal and reset form
+        document.getElementById('add-item-modal').classList.add('hidden');
+        document.getElementById('add-item-form').reset();
+
+        // Reload inventory
+        loadInventory();
+
+        alert(`${name} added to inventory!`);
+    });
+
+    // Modal close button
+    document.querySelector('.close-modal').addEventListener('click', () => {
+        document.getElementById('add-item-modal').classList.add('hidden');
+    });
+
+    function editItem(itemId) {
+        const item = groceryItems.find(i => i.id === itemId);
+        if (!item) return;
+
+        const newPrice = parseFloat(prompt(`Enter new price for ${item.name}:`, item.price));
+        if (isNaN(newPrice)) return;
+
+        const newStock = parseInt(prompt(`Enter new stock for ${item.name}:`, item.stock));
+        if (isNaN(newStock)) return;
+
+        item.price = newPrice;
+        item.stock = newStock;
+
+        loadInventory();
+        alert(`${item.name} updated!`);
+    }
+
+    function deleteItem(itemId) {
+        const item = groceryItems.find(i => i.id === itemId);
+        if (!item) return;
+
+        if (confirm(`Are you sure you want to delete ${item.name}?`)) {
+            const index = groceryItems.findIndex(i => i.id === itemId);
+            groceryItems.splice(index, 1);
+
+            loadInventory();
+            alert(`${item.name} deleted!`);
+        }
+    }
+
+    // Initialize app
+    updateNavigation();
+</script>
+</body>
+</html>
